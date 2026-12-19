@@ -1,11 +1,15 @@
 export interface Project {
   id: string;
   title: string;
-  /** Opsional: kepanjangan nama project, tampil di bawah judul. */
-  subtitle?: string;
+  /** Project ini apa, dalam 3-6 kata; tampil di bawah judul. */
+  subtitle: string;
+  /** Nama pendek di label cartridge; kosongkan kalau title sudah pendek. */
+  shortTitle?: string;
   field: string;
-  /** Hasil / penghargaan, cth "Third place". */
+  /** Hasil / penghargaan, cth "Third place" atau "27% fewer tokens". */
   result: string;
+  /** Dua kalimat: (1) apa yang dilakukan, mulai dengan kata kerja; (2) caranya dan hasilnya.
+   *  Apit inti project dan keberhasilannya dengan **...** supaya tebal. */
   description: string;
   year: string;
   client: string;
@@ -15,6 +19,10 @@ export interface Project {
   labelClass: string;
   /** Opsional: foto sampul, cth "/projects/namafile.jpg" (file di public/). Kosongkan untuk pakai ikon. */
   image?: string;
+  /** Opsional: video pendek (mp4) yang diputar di layar; image jadi posternya. */
+  video?: string;
+  /** Opsional: URL demo yang bisa langsung dicoba. */
+  demoUrl?: string;
   /** Opsional: URL case study (GitHub/demo/artikel) untuk tombol di layar project. */
   caseUrl?: string;
 }
@@ -32,13 +40,67 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "amazing-hand",
+    title: "AmazingHand Locomotion",
+    subtitle: "Walking gaits for a robot hand",
+    shortTitle: "Amazing Hand",
+    field: "Reinforcement Learning, Robotics",
+    result: "3.27 m walk in simulation",
+    description:
+      "Teaches a four-finger **robot hand to walk on its fingertips**. In simulation, the best PPO policy walks **3.9 times as far as a hand-tuned gait**, but on the physical hand only the hand-tuned gait walks so far.",
+    year: "2026",
+    client: "Machine Learning course, ITS",
+    icon: "back_hand",
+    coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
+    labelClass: "bg-secondary text-on-secondary",
+    image: "/projects/AmazingHand.png",
+    video: "/projects/AmazingHand.mp4",
+    caseUrl: "https://github.com/Final-Project-RKA/RL-AmazingHand",
+  },
+  {
+    id: "lidar-rellis",
+    title: "LiDAR RELLIS-3D",
+    subtitle: "Off-road point cloud segmentation",
+    shortTitle: "LiDAR Rellis",
+    field: "3D Computer Vision, Sensor Fusion",
+    result: "0.366 test mIoU over 14 classes",
+    description:
+      "**Labels every point of an off-road LiDAR scan** as one of 14 classes, such as grass, mud or person. Letting the model see neighboring points **doubled the score**, while adding a camera gave no measurable gain.",
+    year: "2026",
+    client: "Data Mining course, ITS",
+    icon: "radar",
+    coverGradient: "from-[#f2765e] via-[#c9533d] to-[#413333]",
+    labelClass: "bg-[#d7c0a2] text-[#2b2121]",
+    image: "/projects/LidarRellisLabels.png",
+    demoUrl: "https://lidar-rellis-3d.streamlit.app/",
+    caseUrl: "https://github.com/Final-Project-RKA/LIDAR-RELLIS",
+  },
+  {
+    id: "fuzzythink",
+    title: "FuzzyThink",
+    subtitle: "Adaptive thinking budget for Qwen3",
+    shortTitle: "Fuzzy Think",
+    field: "LLM Efficiency, Fuzzy Logic",
+    result: "26.9% fewer tokens",
+    description:
+      "Decides, for each question, **whether Qwen3-4B should think and for how many tokens**. A Mamdani fuzzy inference system makes the choice and **uses 26.9% fewer tokens** than always thinking, scoring 93.05% against 93.69%.",
+    year: "2026",
+    client: "Computational Intelligence course, ITS",
+    icon: "psychology",
+    coverGradient: "from-[#413333] via-[#315b8c] to-[#23436a]",
+    labelClass: "bg-primary text-on-primary",
+    image: "/projects/FuzzyThinkCover.png",
+    caseUrl: "https://github.com/alfiwillianz/FuzzyThink",
+  },
+  {
     id: "garden-bunga",
     title: "Garden Bunga",
+    subtitle: "Indonesian speech synthesis",
     field: "Speech AI",
     result: "Best implementation",
     description:
-      "An efficient hybrid sequence modeling system for Indonesian speech synthesis using multilingual knowledge transfer.",
-    year: "2025",
+      "**Turns Indonesian text into speech** by fine-tuning F5-TTS, a multilingual model. Replacing two of its transformer blocks with Mamba **cut pitch error by 12%**, though the speech is less intelligible and slower to generate.",
+    year: "2026",
     client: "Laboratory of Intelligent Computing and Vision",
     icon: "record_voice_over",
     coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
@@ -49,11 +111,11 @@ export const PROJECTS: Project[] = [
   {
     id: "SiLaju",
     title: "SiLaju",
-    subtitle: "Sistem Pelaporan Jalan Umum",
+    subtitle: "Road damage reporting",
     field: "Computer Vision",
     result: "Third place",
     description:
-      "A ResNet-based road damage classification system combined with a Graph Neural Network to prioritize efficient road maintenance.",
+      "**Classifies road damage from photos and ranks which roads to repair first**. A ResNet-based classifier reaches **97% accuracy**, and a Graph Neural Network scores how important each road is.",
     year: "2026",
     client: "DINACOM 11.0 (1st in qualifiers)",
     icon: "add_road",
@@ -65,10 +127,12 @@ export const PROJECTS: Project[] = [
   {
     id: "post-disaster-segmentation",
     title: "Post-Disaster Segmentation",
+    subtitle: "Building damage from satellite images",
+    shortTitle: "Post Disaster",
     field: "Disaster AI",
     result: "Second place",
     description:
-      "A Siamese self-supervised learning model for segmenting damaged areas after disasters, evaluated against the xBD paper baseline.",
+      "**Segments damaged areas** in images taken before and after a disaster. A Siamese model trained with self-supervised learning **improves on the xBD paper baseline by 6%** on average.",
     year: "2026",
     client: "Unity #14",
     icon: "satellite_alt",
@@ -80,11 +144,11 @@ export const PROJECTS: Project[] = [
   {
     id: "SiTukang",
     title: "SiTukang",
-    subtitle: "Sistem Pemesanan Tukang",
+    subtitle: "Home repair marketplace",
     field: "Generative AI",
     result: "Third place",
     description:
-      "A low-latency Retrieval-Augmented Generation pipeline integrated into a mobile application to support customer-worker peer-to-peer interactions.",
+      "**Connects customers with home repair workers** through a mobile app. A Retrieval-Augmented Generation assistant answers questions and **checks quotes against 234 reference prices**, flagging any more than 35% too high.",
     year: "2026",
     client: "Gunadarma Code Week 2.0",
     icon: "smart_toy",
@@ -96,10 +160,12 @@ export const PROJECTS: Project[] = [
   {
     id: "indfood-clustering",
     title: "IndFood Clustering",
+    subtitle: "Grouping Indonesian dishes by image",
+    shortTitle: "IndFood",
     field: "Representation Learning",
     result: "Best implementation",
     description:
-      "Unsupervised clustering of 15 Indonesian local dishes with DINO features, UMAP, and K-Means: silhouette 0.6714, Davies-Bouldin 0.4707, trustworthiness 0.9639.",
+      "**Groups 4,052 unlabeled food photos into 15 clusters**, one for each expected Indonesian dish. DINO features, UMAP and K-Means reach a **silhouette score of 0.67** and a trustworthiness of 0.96.",
     year: "2026",
     client: "Lab Based Education, ICV Lab",
     icon: "ramen_dining",
@@ -200,7 +266,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "YOGYAKARTA STATE UNIVERSITY",
     year: "2026",
     description:
-      "Developed a Siamese self-supervised learning model for post-disaster damage segmentation, achieving a 6% average improvement over the xBD paper baseline.",
+      "Built a Siamese self-supervised model that segments post-disaster damage, improving on the xBD paper baseline by 6% on average.",
     icon: "emoji_events",
     coverGradient: "from-[#413333] via-[#315b8c] to-[#23436a]",
     badgeClass: "bg-tertiary-container text-on-tertiary-container",
@@ -214,7 +280,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "DIAN NUSWANTORO UNIVERSITY",
     year: "2026",
     description:
-      "Built a ResNet-based road damage classifier with 97% accuracy and a Graph Neural Network to prioritize road maintenance.",
+      "Built a ResNet-based road damage classifier with 97% accuracy, and a Graph Neural Network that ranks roads for maintenance.",
     icon: "military_tech",
     coverGradient: "from-[#f7a592] via-[#f2765e] to-[#413333]",
     badgeClass: "bg-primary text-on-primary",
@@ -228,7 +294,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "GUNADARMA UNIVERSITY",
     year: "2026",
     description:
-      "Integrated a low-latency Retrieval-Augmented Generation pipeline into a mobile application for customer-worker peer-to-peer support.",
+      "Built a low-latency Retrieval-Augmented Generation pipeline into a mobile app that connects customers with home repair workers.",
     icon: "workspace_premium",
     coverGradient: "from-[#f2765e] via-[#c9533d] to-[#413333]",
     badgeClass: "bg-secondary text-on-secondary",
@@ -242,7 +308,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "FACULTY OF COMPUTER SCIENCE, BRAWIJAYA UNIVERSITY",
     year: "2026",
     description:
-      "Placed fifth in the Holomine data mining competition by solving real-world paddy field segmentation.",
+      "Built a paddy field segmentation solution for a real-world data mining problem, placing fifth in the Holomine category.",
     icon: "emoji_events",
     coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
     badgeClass: "bg-primary text-on-primary",
@@ -256,7 +322,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "UNIVERSITAS SYIAH KUALA",
     year: "2025",
     description:
-      "Ranked third in the qualifier stage with a 0.421838 private Macro-F1 score by addressing severe missing data and class imbalance.",
+      "Built a classifier for data with severe gaps and class imbalance, ranking third in the qualifiers with a private Macro-F1 of 0.4218.",
     icon: "leaderboard",
     coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
     badgeClass: "bg-primary-container text-on-primary-container",
@@ -270,7 +336,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "INTELLIGENT COMPUTING AND VISION LABORATORY",
     year: "2026",
     description:
-      "Received the Best Implementation Project recognition for Garden Bunga, an efficient Indonesian speech synthesis system using multilingual knowledge transfer.",
+      "Built Garden Bunga, an Indonesian speech synthesis system that adapts a multilingual model with Mamba blocks.",
     icon: "verified",
     coverGradient: "from-[#315b8c] via-[#f2765e] to-[#413333]",
     badgeClass: "bg-secondary-container text-on-secondary-container",
