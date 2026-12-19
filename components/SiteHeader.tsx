@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WibClock } from "./WibClock";
 
 const NAV = [
   { label: "About Me", path: "about", href: "#about" },
@@ -16,14 +17,7 @@ export function SiteHeader() {
   return (
     <header className="fixed top-0 right-0 left-0 z-50 border-b-[3px] border-on-surface bg-surface-container-high/95 backdrop-blur-md">
       <div className="flex h-20 w-full items-center justify-between gap-4 px-4 lg:px-8">
-        <div className="flex items-center gap-4">
-          <a href="#" className="flex items-center gap-3">
-            <span className="font-display text-xl text-primary">
-              CodeWithRyZ
-            </span>
-          </a>
-
-        </div>
+        <WibClock />
 
         <nav
           aria-label="Primary"

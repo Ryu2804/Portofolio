@@ -121,7 +121,7 @@ html {
   }
 }
 
-/* ---- Night theme: dusk (18:00) to dawn (06:00), set on <html data-time> in app/layout.tsx.
+/* ---- Night theme: dusk (18:00) to dawn (06:00) WIB, set on <html data-time> in app/layout.tsx.
    Paper becomes an ink night sky; blue sections, sea and lacquer stay as they are. ---- */
 :root[data-time="night"] {
   --color-background: #2b2121;
@@ -163,6 +163,7 @@ html {
     0.0875em 0.0875em 0 #315b8c,
     0.105em 0.105em 0 #315b8c;
 }
+:root[data-time="night"] .day-only,
 :root:not([data-time="night"]) .night-only,
 :root[data-time="night"] .flock {
   display: none; /* stars come out; birds sleep */
@@ -349,6 +350,38 @@ body {
   }
   75% {
     transform: rotate(-1.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Split-flap clock tiles (components/WibClock.tsx) */
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-inverse-surface);
+}
+.flap::after {
+  content: ""; /* hinge between the two halves of the flap */
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgba(43, 33, 33, 0.28);
+}
+.flap-digit {
+  line-height: 1;
+  transform-origin: center;
+  animation: flap-turn 0.28s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes flap-turn {
+  from {
+    transform: perspective(120px) translateY(-45%) rotateX(80deg);
   }
   to {
     transform: none;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { TechMarquee } from "./TechMarquee";
 
 // Roles from the CV, shown one at a time on the hero plaque
@@ -10,6 +10,21 @@ const ROLES = [
   "Backend Developer",
   "Data Science Mentor",
 ];
+
+// Today's date in WIB, whatever the server's or visitor's timezone. Read in the
+// browser only: this page is prerendered, so a server date would freeze at deploy.
+const WIB_DATE = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Jakarta",
+  weekday: "long",
+  day: "2-digit",
+  month: "long",
+  year: "numeric",
+});
+const todayInWib = () => WIB_DATE.format(new Date());
+const everyMinute = (onChange: () => void) => {
+  const t = window.setInterval(onChange, 60_000);
+  return () => window.clearInterval(t);
+};
 
 export function HeroStage() {
   const [ryz, setRyz] = useState(false);
@@ -25,12 +40,7 @@ export function HeroStage() {
     setReleased((list) => [...list.slice(-7), lantern]); // at most 8 in the air
   }
 
-  const todayLabel = new Date().toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  });
+  const todayLabel = useSyncExternalStore(everyMinute, todayInWib, () => "");
 
   // Every few seconds the last letter glides Ryu → RyZ, holds, then glides back
   useEffect(() => {
@@ -73,7 +83,7 @@ export function HeroStage() {
 
       <div className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center select-none">
         <span className="mb-3 font-body text-base font-bold tracking-wide text-tertiary">
-          {todayLabel}
+          {todayLabel || "\u00a0" /* holds the line until the browser fills it */}
         </span>
         {/* two tiers: quiet lead-in, then the name as the focal point */}
         <h1 className="font-display uppercase">
