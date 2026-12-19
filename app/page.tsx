@@ -1,8 +1,8 @@
-import { CartridgeGrid } from "@/components/CartridgeGrid";
 import { ContinueCta } from "@/components/ContinueCta";
 import { CrtOverlay } from "@/components/CrtOverlay";
 import { HeroStage } from "@/components/HeroStage";
 import { CloudSeam, Koi, LanternSeam, MountainSeam, Petals, SkyLanterns, WaveSeam } from "@/components/Scenery";
+import { ProjectConsole } from "@/components/ProjectConsole";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StatsHud } from "@/components/StatsHud";
@@ -28,7 +28,7 @@ export default function Home() {
         <CloudSeam />
         <div className="relative z-[1] pb-28">
           <Petals />
-          <CartridgeGrid />
+          <ProjectConsole />
         </div>
         <WaveSeam />
         <div className="relative z-[1] overflow-hidden bg-primary">

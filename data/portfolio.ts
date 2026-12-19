@@ -1,20 +1,21 @@
-export type ProjectCategory = "MACHINE LEARNING" | "SOFTWARE ENGINEERING";
-
 export interface Project {
   id: string;
-  stage: string;
-  category: ProjectCategory;
-  score: string;
   title: string;
+  /** Opsional: kepanjangan nama project, tampil di bawah judul. */
+  subtitle?: string;
+  field: string;
+  /** Hasil / penghargaan, cth "Third place". */
+  result: string;
   description: string;
   year: string;
   client: string;
   icon: string;
   coverGradient: string;
-  badgeClass: string;
+  /** Warna label cartridge. */
+  labelClass: string;
   /** Opsional: foto sampul, cth "/projects/namafile.jpg" (file di public/). Kosongkan untuk pakai ikon. */
   image?: string;
-  /** Opsional: URL case study (GitHub/demo/artikel) untuk tombol VIEW CASE. */
+  /** Opsional: URL case study (GitHub/demo/artikel) untuk tombol di layar project. */
   caseUrl?: string;
 }
 
@@ -32,81 +33,78 @@ export const PROFILE = {
 export const PROJECTS: Project[] = [
   {
     id: "garden-bunga",
-    stage: "STAGE 01 • SPEECH AI",
-    category: "MACHINE LEARNING",
-    score: "Best Implementation",
-    title: "GARDEN BUNGA",
+    title: "Garden Bunga",
+    field: "Speech AI",
+    result: "Best implementation",
     description:
       "An efficient hybrid sequence modeling system for Indonesian speech synthesis using multilingual knowledge transfer.",
     year: "2025",
     client: "Laboratory of Intelligent Computing and Vision",
     icon: "record_voice_over",
     coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
-    badgeClass: "bg-primary text-on-primary",
+    labelClass: "bg-primary text-on-primary",
     image: "/projects/GardenBunga.png",
     caseUrl: "https://masterzaff.github.io/gardenbunga/",
   },
   {
     id: "SiLaju",
-    stage: "STAGE 02 • COMPUTER VISION",
-    category: "SOFTWARE ENGINEERING",
-    score: "Third Place",
-    title: "SiLaju - Sistem Pelaporan Jalan Umum",
+    title: "SiLaju",
+    subtitle: "Sistem Pelaporan Jalan Umum",
+    field: "Computer Vision",
+    result: "Third place",
     description:
       "A ResNet-based road damage classification system combined with a Graph Neural Network to prioritize efficient road maintenance.",
     year: "2026",
     client: "DINACOM 11.0 (1st in qualifiers)",
     icon: "add_road",
     coverGradient: "from-[#f2765e] via-[#c9533d] to-[#413333]",
-    badgeClass: "bg-secondary text-on-secondary",
+    labelClass: "bg-secondary text-on-secondary",
     image: "/projects/SiLaju.png",
     caseUrl: "https://github.com/orgs/SILAJU-Hackathon/repositories",
   },
   {
     id: "post-disaster-segmentation",
-    stage: "STAGE 03 • DISASTER AI",
-    category: "MACHINE LEARNING",
-    score: "Second Place",
-    title: "POST-DISASTER SEGMENTATION",
+    title: "Post-Disaster Segmentation",
+    field: "Disaster AI",
+    result: "Second place",
     description:
       "A Siamese self-supervised learning model for segmenting damaged areas after disasters, evaluated against the xBD paper baseline.",
     year: "2026",
     client: "Unity #14",
     icon: "satellite_alt",
     coverGradient: "from-[#413333] via-[#315b8c] to-[#23436a]",
-    badgeClass: "bg-tertiary-container text-on-tertiary-container",
+    labelClass: "bg-[#d7c0a2] text-[#2b2121]",
     image: "/projects/DisasterSegmentation.png",
     caseUrl: "https://github.com/alfiwillianz/buildings/tree/main",
   },
   {
     id: "SiTukang",
-    stage: "STAGE 04 • GENERATIVE AI",
-    category: "SOFTWARE ENGINEERING",
-    score: "Third Place",
-    title: "SiTukang - Sistem Pemesanan Tukang",
+    title: "SiTukang",
+    subtitle: "Sistem Pemesanan Tukang",
+    field: "Generative AI",
+    result: "Third place",
     description:
       "A low-latency Retrieval-Augmented Generation pipeline integrated into a mobile application to support customer-worker peer-to-peer interactions.",
     year: "2026",
-    client: "GUNADARMA CODE WEEK 2.0",
+    client: "Gunadarma Code Week 2.0",
     icon: "smart_toy",
     coverGradient: "from-[#f7a592] via-[#f2765e] to-[#413333]",
-    badgeClass: "bg-primary-container text-on-primary-container",
+    labelClass: "bg-primary-container text-on-primary-container",
     image: "/projects/SiTukang.png",
     caseUrl: "https://github.com/orgs/UCGW-Hackathon/repositories",
   },
   {
     id: "indfood-clustering",
-    stage: "STAGE 05 • REPRESENTATION LEARNING",
-    category: "MACHINE LEARNING",
-    score: "Best Implementation",
-    title: "INDFOOD CLUSTERING",
+    title: "IndFood Clustering",
+    field: "Representation Learning",
+    result: "Best implementation",
     description:
       "Unsupervised clustering of 15 Indonesian local dishes with DINO features, UMAP, and K-Means: silhouette 0.6714, Davies-Bouldin 0.4707, trustworthiness 0.9639.",
     year: "2026",
     client: "Lab Based Education, ICV Lab",
     icon: "ramen_dining",
     coverGradient: "from-[#f7a592] via-[#f2765e] to-[#413333]",
-    badgeClass: "bg-secondary text-on-secondary",
+    labelClass: "bg-secondary-container text-on-secondary-container",
     image: "/projects/IndFood.png",
     caseUrl: "https://github.com/salsa-hanaa/indFood-clustering",
   },
@@ -170,7 +168,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "Probability",
       "Calculus",
       "Computational Intelligence",
-      "Discrete Mathemeatics",
+      "Discrete Mathematics",
       "Algorithm Design & Analysis"
     ],
     accentClass: "bg-tertiary-container text-on-tertiary-container",
@@ -285,7 +283,10 @@ export interface TimelineEntry {
   id: string;
   role: string;
   org: string;
+  /** "Nov 2025 – now", "Jun 2022 – Jun 2025" or "Sep 2026": the month bars read this. */
   period: string;
+  /** The one fact to show first; `points` then opens as detail. */
+  highlight?: string;
   points: string[];
 }
 
@@ -315,6 +316,7 @@ export const ORGANIZATIONS: TimelineEntry[] = [
     role: "Data Science and Artificial Intelligence Division",
     org: "Avalon AI Community",
     period: "Nov 2025 – now",
+    highlight: "Qualified through 3 exams in math, computer vision and GAN-Diffusion",
     points: [
       "Builds final projects on road prioritization with Graph Neural Networks and frontier computer vision.",
       "Qualified through 3 Avalon exams: Math for Machine Learning, Computer Vision, and GAN-Diffusion.",
@@ -328,6 +330,7 @@ export const VOLUNTEERING: TimelineEntry[] = [
     role: "Data Science Mentor",
     org: "ISE! Academy ITS",
     period: "Sep 2026",
+    highlight: "Judged 74 teams and mentored 10+",
     points: [
       "Judged final projects from 74 teams, over 200 participants.",
       "Mentored 10+ teams through hands-on projects.",
@@ -338,6 +341,7 @@ export const VOLUNTEERING: TimelineEntry[] = [
     role: "Data Science Competition Staff",
     org: "Schematics ITS",
     period: "May 2026 – now",
+    highlight: "Designed and evaluated the contest",
     points: [
       "Designed and evaluated the contest, with measures against cheating and data leakage.",
       "Worked with the other staff on the competition format and rules.",
@@ -359,8 +363,8 @@ export const EDUCATION: TimelineEntry[] = [
     role: "Artificial Intelligence Engineering (B.Sc.)",
     org: "Institut Teknologi Sepuluh Nopember",
     period: "Aug 2025 – now",
+    highlight: "GPA 4.00 / 4.00",
     points: [
-      "GPA 4.00 / 4.00",
       "Focus: Artificial Intelligence, Data Science, Backend Development",
       "Assistant lecturer, EA234102 Fundamental Programming",
     ],
@@ -370,12 +374,10 @@ export const EDUCATION: TimelineEntry[] = [
     role: "Physics, Chemistry, Informatics, Advanced Mathematics",
     org: "Petra 5 Senior High School",
     period: "Jun 2022 – Jun 2025",
+    highlight: "Highest achiever",
     points: [
-      "Highest achiever in Advanced Mathematics and in Informatics",
+      "Top of Advanced Mathematics and of Informatics",
       "Surabaya representative, National Science Olympiad in Informatics (OSN), East Java level",
     ],
   },
 ];
-
-export const FILTERS = ["ALL", "MACHINE LEARNING", "SOFTWARE ENGINEERING"] as const;
-export type Filter = (typeof FILTERS)[number];

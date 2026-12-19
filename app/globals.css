@@ -388,6 +388,63 @@ body {
   }
 }
 
+/* Project console (components/ProjectConsole.tsx). Cartridges wait just above
+   their slots; the loaded one drops in until its contacts are hidden. */
+.cartridge {
+  transform: translateY(-30px);
+  transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.cartridge:hover {
+  transform: translateY(-20px);
+}
+.cartridge[aria-selected="true"] {
+  transform: translateY(0);
+}
+.cartridge-contacts {
+  height: 16px;
+  margin-inline: 18%;
+  border: 3px solid #413333;
+  background: repeating-linear-gradient(90deg, #d7c0a2 0 6px, #413333 6px 9px);
+}
+.cartridge-grip {
+  height: 18px;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(245, 235, 221, 0.22) 3px 5px);
+}
+/* the screen switches on like a CRT: a bright line opening to full height */
+.screen-on {
+  animation: screen-on 0.36s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes screen-on {
+  from {
+    clip-path: inset(49% 0);
+    filter: brightness(3);
+  }
+  to {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+
+/* Experience rows (components/Journey.tsx) */
+.log-rows > * {
+  border-top: 3px solid var(--color-surface-container-highest);
+}
+.activity summary {
+  list-style: none;
+}
+.activity summary::-webkit-details-marker {
+  display: none;
+}
+.activity summary:hover .activity-arrow {
+  color: var(--color-tertiary);
+}
+.activity-arrow {
+  transition: transform 0.2s ease;
+}
+.activity[open] .activity-arrow {
+  transform: rotate(180deg);
+}
+
 /* Hero role plaque: each new role flips in like a cartridge label */
 .role-flip {
   animation: role-flip 0.35s cubic-bezier(0.3, 1.4, 0.6, 1);
@@ -634,6 +691,9 @@ body {
 :focus-visible {
   outline: 3px dashed #413333;
   outline-offset: 3px;
+}
+:root[data-time="night"] :focus-visible {
+  outline-color: #f5ebdd;
 }
 
 @media (prefers-reduced-motion: reduce) {
