@@ -35,7 +35,7 @@ export function ContinueCta() {
   }
 
   return (
-    <section id="contact" className="flex min-h-svh w-full scroll-mt-20 items-center justify-center px-4 py-10 lg:px-8">
+    <section id="contact" className="flex min-h-svh w-full scroll-mt-20 items-center justify-center px-4 py-20 lg:px-8">
       <Reveal className="w-full max-w-3xl">
       <div className="relative flex w-full flex-col items-center overflow-hidden rounded-xl border-[3px] border-on-surface bg-secondary p-6 text-center text-on-secondary shadow-[8px_8px_0px_#413333] lg:p-10">
         <div
@@ -53,8 +53,7 @@ export function ContinueCta() {
             Continue? <span aria-live="polite">{pad(count)}</span>
           </span>
         </div>
-        <h2 className="font-display z-10 mb-2 flex items-center gap-3 text-3xl uppercase sm:text-4xl">
-          <span className="seal hanzi h-10 w-10 shrink-0 text-[18px] [writing-mode:vertical-rl]" aria-hidden="true">聯絡</span>
+        <h2 className="font-display z-10 mb-2 text-3xl uppercase sm:text-4xl">
           Ready to collaborate?
         </h2>
         <p className="z-10 mb-6 max-w-xl font-body text-base leading-[26px] text-on-secondary">

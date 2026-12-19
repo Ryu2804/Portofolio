@@ -18,9 +18,6 @@ export function SiteHeader() {
       <div className="flex h-20 w-full items-center justify-between gap-4 px-4 lg:px-8">
         <div className="flex items-center gap-4">
           <a href="#" className="flex items-center gap-3">
-            <span className="seal h-9 w-9 text-[22px]" aria-hidden="true">
-              馬
-            </span>
             <span className="font-display text-xl text-primary">
               CodeWithRyZ
             </span>

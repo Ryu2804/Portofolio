@@ -51,46 +51,38 @@ def cloud(cx,cy,blobs,grid):
     sprite(curl,{"B":B},ox=cx+dx-3,oy=cy+dy-3,grid=grid)
     return grid
 
+def outlined(inside,W,wrap=True):
+    """Pixels of `inside` touching open sky above or beside them (tile wraps in x)."""
+    has=lambda x,y: ((x%W if wrap else x),y) in inside
+    return {(x,y) for x,y in inside if not(has(x,y-1) and has(x-1,y) and has(x+1,y))}
+
 def mountains(night=False):
+    """Tileable range (repeats in x), so no viewport width can cut a peak at the seam."""
     W,H=320,100
     g={}
     def ridge(peaks,x):
         h=0
-        for px,ph,s in peaks: h=max(h,ph-abs(x-px)*s)
+        for px,ph,s in peaks:
+            d=abs(x-px); h=max(h,ph-min(d,W-d)*s)
         # stair-step the slope for pixel feel
         return int(h)//2*2
-    back=[(18,62,0.9),(78,74,0.8),(140,58,1.0),(196,70,0.85),(262,64,0.9),(318,72,0.8)]
-    front=[(44,48,1.1),(112,40,1.2),(166,30,1.3),(236,56,1.0),(300,38,1.2)]
-    def dither(x,y):
-        return True
+    back=[(18,62,0.9),(78,74,0.8),(140,58,1.0),(196,70,0.85),(262,64,0.9),(312,72,0.8)]
+    front=[(44,48,1.1),(112,40,1.2),(166,36,1.1),(236,56,1.0),(300,38,1.2)]
+    # sun / moon: between two peaks, right of the hero text, so nothing covers it
+    cx,cy,r=SKY
+    for y in range(H):
+        for x in range(W):
+            if (x-cx)**2+(y-cy)**2<=r*r+r*0.6: g[(x,y)]=P if night else C
     if night:
-        # stars: fixed pseudo-random sky pixels (mountains drawn later cover the low ones)
-        seed=7
-        for _ in range(70):
-            seed=(seed*1103515245+12345)%2**31; x=seed%W
-            seed=(seed*1103515245+12345)%2**31; y=seed%60
-            g[(x,y)]=P
-        # moon with two craters
-        for y in range(H):
-            for x in range(W):
-                if (x-188)**2+(y-30)**2<=12*12: g[(x,y)]=P
-        for cx,cy,r in ((184,27,3),(193,34,2)):
-            for y in range(cy-r,cy+r+1):
-                for x in range(cx-r,cx+r+1):
-                    if (x-cx)**2+(y-cy)**2<=r*r: g[(x,y)]=L
-    else:
-        # sun
-        for y in range(H):
-            for x in range(W):
-                if (x-188)**2+(y-30)**2<=15*15 and dither(x,y): g[(x,y)]=C
+        for mx,my,mr in ((cx-4,cy-4,3),(cx+5,cy+1,2)):
+            for y in range(my-mr,my+mr+1):
+                for x in range(mx-mr,mx+mr+1):
+                    if (x-mx)**2+(y-my)**2<=mr*mr+mr*0.6: g[(x,y)]=L
     for x in range(W):
-        top=H-ridge(back,x)
-        for y in range(top,H):
-            if dither(x,y): g[(x,y)]=L
-    for x in range(W):
-        top=H-max(ridge(front,x),26)
-        for y in range(top,H):
-            if dither(x,y): g[(x,y)]=K if y==top else B
+        for y in range(H-ridge(back,x),H): g[(x,y)]=L
+    hill={(x,y) for x in range(W) for y in range(H-max(ridge(front,x),26),H)}
+    edge=outlined(hill,W)
+    for q in hill: g[q]=K if q in edge else B
     # pagoda on the 236 peak
     pag=["....K....",
          "...KKK...",
@@ -105,11 +97,27 @@ def mountains(night=False):
          ".KKKKKKK."]
     sprite(pag,{"K":K,"C":C},ox=232,oy=H-56-len(pag)+1,grid=g)
     return W,H,g
+SKY=(262,27,12)
 
-def clouds_layer(specs,W,H):
+def stars():
+    """Tileable night sky, so stars fill the hero at any height."""
+    W,H=160,100
     g={}
-    for cx,cy,blobs in specs: cloud(cx,cy,blobs,g)
+    seed=7
+    while len(g)<20:
+        seed=(seed*1103515245+12345)%2**31; x=(seed>>8)%W
+        seed=(seed*1103515245+12345)%2**31; y=(seed>>8)%H
+        # keep stars apart (tile wraps), so none clump into a visible repeat
+        far=all(math.hypot(min(abs(x-a),W-abs(x-a)),min(abs(y-b),H-abs(y-b)))>=16 for a,b in g)
+        if far: g[(x,y)]=P
     return W,H,g
+
+def cloud_sprite(blobs):
+    """One cloud cropped to its own bounds, placed whole by Scenery.tsx."""
+    g=cloud(50,50,blobs,{})
+    x0=min(x for x,_ in g); y0=min(y for _,y in g)
+    g={(x-x0,y-y0):c for (x,y),c in g.items()}
+    return max(x for x,_ in g)+1,max(y for _,y in g)+1,g
 
 LANTERN=["....K....",
          "....K....",
@@ -142,25 +150,22 @@ BIRD=["K.......K.........",
       "....K........K...."]
 
 def waves():
-    """Tileable 海水 strip: stacked arcs, cream foam lines, solid sea below."""
+    """Tileable 海水 strip: staggered arcs, each row in front of the last, whole
+    crests on top and foam scallops resting on the open sea below."""
     W,H=32,28
+    r=8
+    rows=[(9,0,D),(15,8,B),(21,0,B)]  # base y, x offset, fill
     g={}
-    rows=[(6,0),(13,16),(20,0)]
-    for y in range(H):
-        for x in range(W):
-            g_layer=None
-            for i,(base,off) in enumerate(rows):
-                for k in (-1,0,1):
-                    cx=off+k*W+8; 
-                    for cx2 in (cx,cx+16):
-                        r=8
-                        if (x-cx2)**2+(y-base)**2<=r*r and y<=base: g_layer=(i,cx2,base)
-                if y>base: g_layer=g_layer or (i,None,base)
-            if g_layer is None: continue
-            i,cx2,base=g_layer
-            # foam: arc outline
-            onarc=cx2 is not None and abs(math.hypot(x-cx2,y-base)-7.5)<0.75
-            g[(x,y)]=P if onarc else (B if i<2 else D)
+    for base,off,fill in rows:
+        for y in range(H):
+            for x in range(W):
+                for c in range(off-16,W+17,16):
+                    # arc centres sit between pixels, so arcs are symmetric
+                    d=math.hypot(x+.5-c,y+.5-base)
+                    if y<base and d<=r:
+                        g[(x,y)]=P if d>r-1.2 else (L if 3<d<=4.1 else fill)
+                if y>=base: g[(x,y)]=B
+    for q in outlined(set(g),W): g[q]=K
     return W,H,g
 
 def cloud_sea(fill=P, edge=K):
@@ -178,9 +183,8 @@ def cloud_sea(fill=P, edge=K):
     for x in range(W):
         top=min([y for (px,y) in inside if px==x]+[19])
         for y in range(top,H): inside.add((x,y))
-    for x,y in inside:
-        top_edge=(x,y-1) not in inside
-        g[(x,y)]=edge if top_edge else fill
+    rim=outlined(inside,W)
+    for q in inside: g[q]=edge if q in rim else fill
     # curls on the larger puffs
     curl=[".BBBB.","B....B","B.BB.B","B.B..B","B..BB.",".B...."]
     for cx,cy,r in puffs:
@@ -199,7 +203,9 @@ if __name__=="__main__":
     out=sys.argv[1]
     for n,(W,H,g) in {
         "mountains":mountains(),
-        "mountain-clouds":clouds_layer([(40,52,[(0,0,6),(7,-3,7),(15,0,5)]),(150,44,[(0,0,5),(6,-3,6),(13,0,4)]),(282,58,[(0,0,5),(7,-2,6),(14,1,4)])],320,100),
+        "stars":stars(),
+        "cloud-a":cloud_sprite([(0,0,6),(7,-3,7),(15,0,5)]),
+        "cloud-b":cloud_sprite([(0,0,5),(6,-3,6),(13,0,4)]),
         "cloud-sea":cloud_sea(),
         "mountains-night":mountains(night=True),
         "cloud-sea-night":cloud_sea(fill=N, edge=P),
@@ -209,7 +215,5 @@ if __name__=="__main__":
         "bird":(18,4,sprite(BIRD,{"K":K})),
     }.items():
         _,W,H,body=emit(n,W,H,g)
-        # wide scenes crop from bottom-centre; tiles and sprites keep their shape
-        par="xMidYMax slice" if W>=320 else "xMidYMid meet"
         open(os.path.join(out,n+".svg"),"w").write(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="{par}" shape-rendering="crispEdges">{body}</svg>')
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" shape-rendering="crispEdges">{body}</svg>')

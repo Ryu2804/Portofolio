@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// seal stamps in (0–0.6s), then the sea drains down off the screen (0.7–2.0s)
+// a beat of open sea, then it drains down off the screen (0.7–2.0s)
 const INTRO_MS = 2000;
 
 /**
@@ -31,9 +31,7 @@ export function TideIntro() {
   return (
     <div className="tide" aria-hidden="true">
       <div className="tide-crest" />
-      <div className="tide-sea">
-        <span className="seal tide-seal px-5 py-3 text-[52px] tracking-[0.12em]">馬福隆</span>
-      </div>
+      <div className="tide-sea" />
     </div>
   );
 }

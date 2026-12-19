@@ -30,14 +30,14 @@ export function CartridgeCard({ project }: { project: Project }) {
           </span>
         </div>
 
-        <div className="relative mb-4 aspect-video w-full overflow-hidden rounded bg-surface-dim shadow-[2px_2px_0px_#413333]">
+        <div className="relative mb-4 aspect-video w-full overflow-hidden rounded bg-inverse-surface shadow-[2px_2px_0px_#413333]">
           {showPhoto ? (
             <Image
               src={project.image as string}
               alt={`Foto ${project.title}`}
               fill
               sizes="(max-width: 768px) 100vw, 560px"
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-contain transition-transform duration-300 group-hover:scale-105"
               onError={() => setImgFailed(true)}
             />
           ) : (
@@ -68,7 +68,7 @@ export function CartridgeCard({ project }: { project: Project }) {
         <h3 className="font-display mb-2 text-2xl font-semibold text-on-surface uppercase">
           {project.title}
         </h3>
-        <p className="mb-4 line-clamp-2 flex-1 font-body text-sm leading-[22px] text-on-surface-variant">
+        <p className="mb-4 flex-1 font-body text-sm leading-[22px] text-on-surface-variant">
           {project.description}
         </p>
 

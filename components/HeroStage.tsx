@@ -53,7 +53,7 @@ export function HeroStage() {
   return (
     <section
       onClick={releaseLantern}
-      className="relative flex min-h-[calc(100svh-5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pt-10 pb-[max(120px,9.5vw)] lg:px-8"
+      className="relative flex min-h-[calc(100svh-5rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pt-10 pb-[190px] sm:pb-[calc(26*var(--px)+42px)] lg:px-8"
     >
       {released.map((l) => (
         // eslint-disable-next-line @next/next/no-img-element -- tiny pixel sprite
@@ -81,7 +81,7 @@ export function HeroStage() {
             Hi! My name is
           </span>
           {/* full name on two balanced lines; "Ryu" glides to "RyZ" now and then */}
-          <span className="arcade-title mt-2 block text-[38px] leading-[1.05] sm:text-[64px] lg:text-[92px]">
+          <span className="arcade-title mt-2 block text-[32px] leading-[1.05] min-[360px]:text-[38px] sm:text-[64px] lg:text-[92px]">
             <span className="block">Benedictus</span>
             <span className="block">
               <span className={`ryu-word ${ryz ? "ryz-mode is-ryz" : ""}`}>
@@ -102,7 +102,7 @@ export function HeroStage() {
           type="button"
           onClick={() => setRoleIndex((i) => (i + 1) % ROLES.length)}
           title="Switch role"
-          className="font-display mt-8 inline-block cursor-pointer rounded-sm border-[3px] border-on-surface bg-secondary px-6 py-2 text-xl text-on-secondary uppercase shadow-[4px_4px_0px_#315b8c] transition-all duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_#315b8c] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none sm:text-2xl"
+          className="font-display mt-8 inline-block cursor-pointer rounded-sm border-[3px] border-on-surface bg-secondary px-4 py-2 text-sm text-on-secondary min-[360px]:text-base sm:px-6 uppercase shadow-[4px_4px_0px_#315b8c] transition-all duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0px_#315b8c] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none sm:text-2xl"
         >
           <span aria-live="polite">
             <span key={roleIndex} className="role-flip inline-block">
@@ -124,11 +124,11 @@ export function HeroStage() {
 function Couplet({ side, text }: { side: "left" | "right"; text: string }) {
   return (
     <div
-      className={`couplet-hang absolute top-0 z-0 hidden flex-col items-center md:flex ${side === "left" ? "left-[4%] lg:left-[7%]" : "right-[4%] lg:right-[7%]"}`}
+      className={`couplet-hang absolute top-0 z-0 hidden flex-col items-center md:flex ${side === "left" ? "left-[4%] xl:left-[7%]" : "right-[4%] xl:right-[7%]"}`}
       aria-hidden="true"
     >
-      <div className="couplet-cord h-10 lg:h-16" />
-      <div className="couplet px-3 py-5 text-[40px] tracking-[0.15em] lg:px-4 lg:py-6 lg:text-[56px]">
+      <div className="couplet-cord h-10 xl:h-16" />
+      <div className="couplet px-3 py-5 text-[40px] tracking-[0.15em] xl:px-4 xl:py-6 xl:text-[56px]">
         {text}
       </div>
     </div>

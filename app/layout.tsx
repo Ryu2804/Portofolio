@@ -21,7 +21,7 @@ const spaceMono = Space_Mono({
 // Preview either theme with ?time=night or ?time=day.
 const TIME_THEME = `(function(){var f=new URLSearchParams(location.search).get("time");function s(){var h=new Date().getHours();document.documentElement.dataset.time=f==="night"||f==="day"?f:h>=18||h<6?"night":"day"}s();setInterval(s,300000)})()`;
 
-const HANZI = "馬福隆檔案卡帶聯絡";
+const HANZI = "馬福隆";
 
 export const metadata: Metadata = {
   title: "Benedictus Ryu Gunawan",

@@ -86,7 +86,7 @@ export function Achievements() {
               </span>
               <span>Bonus stage // Trophy room</span>
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-tight text-on-surface uppercase">
+            <h2 className="font-display text-2xl font-bold sm:text-4xl tracking-tight text-on-surface uppercase">
               Achievements unlocked
             </h2>
           </div>

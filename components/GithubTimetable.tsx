@@ -52,7 +52,7 @@ export function GithubTimetable({
 
   return (
     <div className="rounded-lg bg-inverse-surface p-4 text-inverse-on-surface shadow-[4px_4px_0px_#2b2121]">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
             className="material-symbols-outlined text-[20px] text-tertiary-fixed"
@@ -120,12 +120,12 @@ export function GithubTimetable({
             ].map((chip) => (
               <div
                 key={chip.label}
-                className="rounded bg-white/10 p-2 text-center"
+                className="rounded bg-white/10 px-1 py-2 text-center"
               >
                 <div className="font-display text-xl font-bold text-tertiary-fixed">
                   {chip.value}
                 </div>
-                <div className="font-label text-[10px] font-bold uppercase tracking-[0.1em] text-inverse-on-surface/70">
+                <div className="font-label text-[9px] font-bold uppercase text-inverse-on-surface/70 sm:text-[10px] sm:tracking-[0.1em]">
                   {chip.label}
                 </div>
               </div>

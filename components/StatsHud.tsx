@@ -29,8 +29,7 @@ export function StatsHud() {
             <span>Player file // Dossier</span>
           </div>
           <div className="flex items-start justify-between gap-4">
-            <h2 className="font-display flex items-center gap-3 text-3xl text-on-surface uppercase sm:text-4xl">
-              <span className="seal hanzi h-10 w-10 shrink-0 text-[18px] [writing-mode:vertical-rl]" aria-hidden="true">檔案</span>
+            <h2 className="font-display text-3xl text-on-surface uppercase sm:text-4xl">
               About Me
             </h2>
             <div className="shrink-0 pt-1">
@@ -105,7 +104,7 @@ export function StatsHud() {
                             {cat.icon}
                           </span>
                         </span>
-                        <h5 className="font-display truncate text-lg font-semibold text-on-surface uppercase">
+                        <h5 className="font-display text-base leading-tight sm:text-lg font-semibold text-on-surface uppercase">
                           {cat.title}
                         </h5>
                       </div>

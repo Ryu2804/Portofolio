@@ -39,8 +39,7 @@ export function CartridgeGrid() {
             </span>
             <span>Select mission // Stage catalog</span>
           </div>
-          <h2 className="font-display flex items-center gap-3 text-3xl text-on-surface uppercase sm:text-4xl">
-            <span className="seal hanzi h-10 w-10 shrink-0 text-[18px] [writing-mode:vertical-rl]" aria-hidden="true">卡帶</span>
+          <h2 className="font-display text-3xl text-on-surface uppercase sm:text-4xl">
             Cartridge archives
           </h2>
         </div>

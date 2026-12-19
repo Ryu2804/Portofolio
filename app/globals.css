@@ -90,6 +90,37 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Screen pixels per art pixel for the hero scenery. Whole numbers only:
+   a fractional scale draws uneven, broken-looking pixels. */
+:root {
+  --px: 3px;
+}
+@media (min-width: 1280px) {
+  :root {
+    --px: 4px;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    --px: 5px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --px: 6px;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --px: 8px;
+  }
+}
+@media (min-width: 3200px) {
+  :root {
+    --px: 10px;
+  }
+}
+
 /* ---- Night theme: dusk (18:00) to dawn (06:00), set on <html data-time> in app/layout.tsx.
    Paper becomes an ink night sky; blue sections, sea and lacquer stay as they are. ---- */
 :root[data-time="night"] {
@@ -113,6 +144,10 @@ html {
   --color-inverse-surface: #241b1b;
   --color-outline-variant: #554545;
 }
+/* outlines stay ink at night instead of flipping to cream with the text */
+:root[data-time="night"] .border-on-surface {
+  border-color: #241b1b;
+}
 /* blue text is too dark on the night sky: lift it to the mist tint */
 :root[data-time="night"] .text-primary {
   color: #9fb2c8;
@@ -128,13 +163,12 @@ html {
     0.0875em 0.0875em 0 #315b8c,
     0.105em 0.105em 0 #315b8c;
 }
-:root[data-time="night"] .day-only,
 :root:not([data-time="night"]) .night-only,
 :root[data-time="night"] .flock {
-  display: none; /* moon and stars swap in; birds sleep */
+  display: none; /* stars come out; birds sleep */
 }
 :root[data-time="night"] .cloud-sea {
-  background-image: url("/scenery/cloud-sea-night.svg");
+  background-image: url("/scenery/cloud-sea-night.svg?v=2");
 }
 
 body {
@@ -220,12 +254,34 @@ body {
 .pixelated {
   image-rendering: pixelated;
 }
+/* --focus is the art column shown at the screen's centre: phones look at the
+   pagoda and sun, wider screens keep them right of the hero text */
+/* ?v=N: bump when scripts/scenery.py changes the art, so browsers drop the cached copy */
+.mountains {
+  --focus: 251;
+  background: url("/scenery/mountains.svg?v=2") repeat-x;
+  background-size: calc(320 * var(--px)) calc(100 * var(--px));
+  background-position: calc(50vw - var(--focus) * var(--px)) 0;
+  image-rendering: pixelated;
+}
+@media (min-width: 640px) {
+  .mountains {
+    --focus: 170; /* 168+ keeps the tiled second sun off the left edge */
+  }
+}
+:root[data-time="night"] .mountains {
+  background-image: url("/scenery/mountains-night.svg?v=2");
+}
+.stars {
+  background: url("/scenery/stars.svg") left bottom / calc(160 * var(--px)) calc(100 * var(--px));
+  image-rendering: pixelated;
+}
 .waves {
-  background: url("/scenery/waves.svg") repeat-x left bottom / 128px 112px;
+  background: url("/scenery/waves.svg?v=2") repeat-x left bottom / 128px 112px;
   image-rendering: pixelated;
 }
 .cloud-sea {
-  background: url("/scenery/cloud-sea.svg") repeat-x left bottom / 320px 120px;
+  background: url("/scenery/cloud-sea.svg?v=2") repeat-x left bottom / 320px 120px;
   image-rendering: pixelated;
 }
 .drift {
@@ -369,7 +425,7 @@ body {
 }
 @keyframes drift {
   to {
-    transform: translateX(6%);
+    transform: translateX(calc(6 * var(--px)));
   }
 }
 /* tiles are 128px (waves) and 320px (cloud sea): one full tile per loop */
@@ -452,33 +508,13 @@ body {
 .fret-light {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23f5ebdd' stroke-opacity='.18' stroke-width='1.6'%3E%3Cpath d='M2 2h24v24H6V6h16v16H10V10h8v8h-4'/%3E%3C/svg%3E");
   background-size: 28px 28px;
+  background-repeat: round; /* whole tiles only, never cut at the card edge */
 }
 
 .halftone {
   background-image: radial-gradient(rgba(65, 51, 51, 0.18) 1px, transparent 1.5px);
   background-size: 10px 10px;
-}
-
-.hanzi {
-  font-family: var(--font-hanzi);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-/* Seal stamp (印章): square chop with doubled border */
-.seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #f2765e;
-  color: #2b2121;
-  border: 3px solid #413333;
-  box-shadow:
-    inset 0 0 0 3px #f2765e,
-    inset 0 0 0 5px #413333,
-    3px 3px 0 #413333;
-  font-family: var(--font-hanzi);
-  line-height: 1;
+  background-repeat: round;
 }
 
 /* Couplet banner (對聯): vertical lacquer board with inset frame */
@@ -520,7 +556,7 @@ body {
   display: none;
 }
 
-/* ---- Tide intro (components/TideIntro.tsx): seal stamps, then the sea drains ---- */
+/* ---- Tide intro (components/TideIntro.tsx): the sea drains off the screen ---- */
 .tide {
   position: fixed;
   top: 0;
@@ -536,19 +572,14 @@ body {
 .tide-crest {
   flex: none;
   height: 112px;
-  background: url("/scenery/waves.svg") repeat-x left bottom / 128px 112px;
+  background: url("/scenery/waves.svg?v=2") repeat-x left bottom / 128px 112px;
   image-rendering: pixelated;
   animation: tide-roll 0.8s linear infinite;
 }
 .tide-sea {
   flex: 1;
-  display: grid;
-  place-items: center;
   margin-top: -4px; /* overlap the crest base: no hairline */
   background: #315b8c;
-}
-.tide-seal {
-  animation: seal-stamp 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) 0.1s both;
 }
 
 @keyframes tide-out {
@@ -559,16 +590,6 @@ body {
 @keyframes tide-roll {
   to {
     background-position-x: 128px;
-  }
-}
-@keyframes seal-stamp {
-  from {
-    opacity: 0;
-    transform: scale(1.8) rotate(-18deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(-6deg);
   }
 }
 

@@ -68,13 +68,13 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 /**
  * Tech stack ticker on the mountains' blue valley floor. Height matches the
- * floor exactly: 26 of the art's 100 rows of a max(300px, 31.25vw) box.
+ * floor exactly: 26 of the art's 100 rows, at --px per row.
  */
 export function TechMarquee() {
   return (
     <section
       aria-label="Tech stack"
-      className="marquee relative flex h-[max(78px,8.125vw)] items-center overflow-hidden"
+      className="marquee relative flex h-[calc(26*var(--px))] items-center overflow-hidden"
     >
       <div className="marquee-track flex w-max">
         <Row />
