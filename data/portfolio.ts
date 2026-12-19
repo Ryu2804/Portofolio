@@ -304,15 +304,15 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: "hology-9-fifth-place",
     badge: "5TH PLACE",
     points: "+500 PTS",
-    title: "HOLOGY 9.0 Holomine Competition",
+    title: "HOLOGY 9.0 Holomine (Data Mining)",
     issuer: "FACULTY OF COMPUTER SCIENCE, BRAWIJAYA UNIVERSITY",
     year: "2026",
     description:
-      "Built a paddy field segmentation solution for a real-world data mining problem, placing fifth in the Holomine category.",
+      "Built a paddy field segmentation ensemble of EoMT-DINOv3 and a U-Net variant, scoring 0.803 mIoU on the public leaderboard and 0.634 on the private one.",
     icon: "emoji_events",
     coverGradient: "from-[#315b8c] via-[#23436a] to-[#413333]",
     badgeClass: "bg-primary text-on-primary",
-    image: "/competition/HOLOGY.png",
+    image: "/competition/hology-9.jpg",
   },
   {
     id: "statistic-explore-finalist",
